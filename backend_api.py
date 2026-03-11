@@ -105,7 +105,7 @@ validate_config()
 CORS(app, resources={
     r"/api/*": {
         "origins": [
-            "http://web.local",           # Frontend via DNS
+            "http://web.home.arpa",           # Frontend via DNS
             "http://192.168.1.146",       # Frontend via IP
             "http://localhost",           # Local development
             "http://127.0.0.1"            # Local loopback

@@ -3,7 +3,7 @@
 # Configuration
 DOCKER_IMAGE ?= backend-api
 DOCKER_TAG ?= latest
-DOCKER_REGISTRY_HOST ?= nexus.local
+DOCKER_REGISTRY_HOST ?= nexus.home.arpa
 DOCKER_REPOSITORY_PATH ?= homelab-docker
 DOCKER_CONTAINER_NAME ?= backend-api-local
 DOCKER_PORT ?= 8000
