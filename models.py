@@ -42,3 +42,21 @@ class Task(Base):
         CheckConstraint("recurrence_type IN ('none','daily','weekly','monthly')", name='check_task_recurrence_type'),
         CheckConstraint('recurrence_interval >= 1', name='check_task_recurrence_interval'),
     )
+
+
+class ShoppingItem(Base):
+    """Shared household shopping item persisted in PostgreSQL."""
+
+    __tablename__ = 'shopping_items'
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    position: Mapped[int] = mapped_column(Integer, nullable=False, default=0, index=True)
+    is_completed: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow,
+    )

@@ -33,6 +33,7 @@ from routes.calendar import calendar_bp
 from routes.netatmo import netatmo_bp
 from routes.auth import auth_bp
 from routes.shutters import shutters_bp
+from routes.shopping import shopping_bp
 from routes.tasks import tasks_bp
 
 # ==================== Flask Application Setup ====================
@@ -211,6 +212,7 @@ app.register_blueprint(idfm_bp)
 app.register_blueprint(calendar_bp)
 app.register_blueprint(netatmo_bp)
 app.register_blueprint(shutters_bp)
+app.register_blueprint(shopping_bp)
 app.register_blueprint(tasks_bp)
 
 # Apply stricter rate limits to external API endpoints
