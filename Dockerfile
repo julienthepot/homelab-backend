@@ -10,6 +10,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend_api.py .
 COPY gunicorn_config.py .
 COPY config.py .
+COPY db.py .
+COPY models.py .
 COPY routes/ ./routes/
 COPY services/ ./services/
 COPY utils/ ./utils/

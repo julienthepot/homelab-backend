@@ -21,6 +21,7 @@ from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_session import Session
+from db import init_db
 
 # Import configuration
 import config
@@ -32,6 +33,7 @@ from routes.calendar import calendar_bp
 from routes.netatmo import netatmo_bp
 from routes.auth import auth_bp
 from routes.shutters import shutters_bp
+from routes.tasks import tasks_bp
 
 # ==================== Flask Application Setup ====================
 
@@ -110,11 +112,15 @@ CORS(app, resources={
             "http://localhost",           # Local development
             "http://127.0.0.1"            # Local loopback
         ],
-        "methods": ["GET", "POST"],       # Only GET/POST, no DELETE/PUT
+        "methods": ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         "allow_headers": ["Content-Type"],
         "supports_credentials": True      # Enable session cookies
     }
 })
+
+# ==================== Database Initialization ====================
+# Create tables at startup when they do not exist.
+init_db()
 
 # ==================== Security: Rate Limiting ====================
 # Limit API requests to prevent abuse and DDoS
@@ -205,6 +211,7 @@ app.register_blueprint(idfm_bp)
 app.register_blueprint(calendar_bp)
 app.register_blueprint(netatmo_bp)
 app.register_blueprint(shutters_bp)
+app.register_blueprint(tasks_bp)
 
 # Apply stricter rate limits to external API endpoints
 # RER: Frontend polls every 30s = 120 requests/hour (2 per second)

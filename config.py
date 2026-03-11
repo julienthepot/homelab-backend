@@ -104,3 +104,10 @@ SESSION_COOKIE_HTTPONLY = True  # Prevent JavaScript access
 SESSION_COOKIE_SAMESITE = 'Lax'  # CSRF protection
 SESSION_COOKIE_NAME = 'homelab_session'
 IDFM_API_URL = 'https://prim.iledefrance-mobilites.fr/marketplace/'
+
+# ==================== Database Configuration ====================
+# PostgreSQL database for shared persistent data (tasks, lists, etc.)
+DATABASE_URL = _get_config(
+    'DATABASE_URL',
+    'postgresql+psycopg2://homelab:homelab@postgres:5432/homelab'
+)

@@ -43,5 +43,9 @@ ADMIN_PASSWORD = 'your-secure-admin-password-change-this'
 # Generate with: python -c "import os; print(os.urandom(24).hex())"
 SECRET_KEY = 'your-secret-key-for-session-encryption-change-this'
 
+# PostgreSQL connection URL for shared persistent data
+# Format: postgresql+psycopg2://<user>:<password>@<host>:<port>/<database>
+DATABASE_URL = 'postgresql+psycopg2://homelab:change-me@postgres:5432/homelab'
+
 # ==================== Optional Configuration ====================
 # FLASK_ENV = 'production'  # Set to 'production' for stricter error handling
